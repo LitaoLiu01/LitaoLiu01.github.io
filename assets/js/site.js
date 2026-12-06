@@ -164,6 +164,16 @@ const translations = {
 
 const news = [
   {
+    date: "2026-11-30",
+    en: "Three papers were accepted by AAAI 2027. Congratulations to all co-authors.",
+    zh: "三篇论文被 AAAI 2027 接收。祝贺所有合作者。",
+  },
+  {
+    date: "2026-11-24",
+    en: "One paper was accepted by IEEE Robotics and Automation Letters (RA-L).",
+    zh: "一篇论文被 IEEE Robotics and Automation Letters (RA-L) 接收。",
+  },
+  {
     date: "2026-09-01",
     en: 'Started as an exchange graduate student at <a href="https://www.princeton.edu/" target="_blank" rel="noreferrer">Princeton University</a>.',
     zh: '作为交换研究生（Exchange Graduate Student）开始在<a href="https://www.princeton.edu/" target="_blank" rel="noreferrer">普林斯顿大学</a>的学习。',
