@@ -540,12 +540,32 @@ const projects = [
 
 const teaching = [
   {
+    term: "2026 Fall",
+    courses: [
+      {
+        title: "Introduction to Artificial Intelligence",
+        meta: "CS 520, Rutgers University - Department of Computer Science",
+        proof: "assets/docs/teaching/ta-cs520-2026fall.pdf",
+      },
+    ],
+  },
+  {
+    term: "2026 Spring",
+    courses: [
+      {
+        title: "Introduction to Discrete Structures",
+        meta: "CS 205, Rutgers University - Department of Computer Science",
+        proof: "assets/docs/teaching/ta-cs205-2026spring.pdf",
+      },
+    ],
+  },
+  {
     term: "2025 Fall",
     courses: [
       {
         title: "Introduction to Discrete Structures",
         meta: "CS 205, Rutgers University - Department of Computer Science",
-        proof: "assets/docs/teaching/ta-cs205-2025fall.png",
+        proof: "assets/docs/teaching/ta-cs205-2025fall.pdf",
       },
     ],
   },
