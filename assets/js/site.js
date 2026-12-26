@@ -260,6 +260,7 @@ const publications = [
     title: "AutoFlow: Autoregressive Normalizing Flows for Next Vector Prediction",
     authors: "Zirui Zhang, <strong>Litao Liu</strong>, Zilin Yuan, Jingjin Yu, Lijun Yu, Chengzhi Mao",
     venue: "ICLR 2027",
+    image: "assets/img/publications/2026-autoflow.webp",
     links: [["arxiv", "https://arxiv.org/abs/2612.29152"]],
     abstract: "AutoFlow is a framework for next-vector prediction in autoregressive foundation models. It equips a language model with a conditional normalizing flow head that predicts the next continuous vector, extending next-token prediction to continuous signals such as images and robot actions. It is evaluated on multimodal reasoning, image synthesis, and real-robot tasks.",
     bibtex: `@inproceedings{zhang2027autoflow,
@@ -277,6 +278,7 @@ const publications = [
     title: "ADAPT-M: Adaptive Observation-Conditioned Priors for Multi-Task Robotic Manipulation",
     authors: "<strong>Litao Liu</strong>, Qi Zhang, Sixu Lin, Yunpeng Qing, Haoran Zhang, Yifan Han, Pengfei Yi, Shaopeng Zhai, Jingjin Yu",
     venue: "AAAI 2027",
+    image: "assets/img/publications/2026-adapt-m.webp",
     links: [
       ["arxiv", "https://arxiv.org/abs/2612.25728"],
       ["homepage", "https://ru-arcl.github.io/ADAPT-M/"],
@@ -297,6 +299,7 @@ const publications = [
     title: "DesignAgent: Efficient and Adaptive Search Framework for Robot Morphology Design",
     authors: "<strong>Litao Liu</strong>, Pengfei Yi, Enze Yuan, Zilin Yuan, Haoran Du, Ishaan Myrie, Yifan Han, Wenbo Yu, Xiyu Ke, Jingjin Yu",
     venue: "AAAI 2027",
+    image: "assets/img/publications/2026-designagent.webp",
     links: [
       ["arxiv", "https://arxiv.org/abs/2612.25718"],
       ["homepage", "https://ru-arcl.github.io/DesignAgent/"],
@@ -317,6 +320,7 @@ const publications = [
     title: "OrganizeIt: Compiling Generated Images into Tidy Tabletop Arrangements",
     authors: "Junshan Huang, Xiyu Ke, Jintong Li, <strong>Litao Liu</strong>, Duo Zhang, Jingjin Yu",
     venue: "AAAI 2027",
+    image: "assets/img/publications/2026-organizeit.webp",
     links: [["arxiv", "https://arxiv.org/abs/2612.04581"]],
     abstract: "OrganizeIt is a framework that uses visual and commonsense priors for open-ended tabletop organization. It turns a high-level request into robot execution by generating a tidy goal image and compiling it into an executable target configuration, where a VLM reads relational structure from the goal image and perception grounds its metric parameters against the real scene.",
     bibtex: `@inproceedings{huang2027organizeit,
