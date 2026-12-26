@@ -913,6 +913,79 @@ h3 {
   gap: 11px;
 }
 
+.teaching-toggle {
+  justify-self: start;
+  margin-top: 12px;
+  padding: 4px 10px;
+  font-size: 12.5px;
+}
+
+/* Life: a looping photo strip that pauses on hover or keyboard focus. */
+.life-marquee {
+  overflow: hidden;
+  border-radius: 3px;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+}
+
+.life-marquee:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.life-track {
+  display: flex;
+  width: max-content;
+  animation: life-scroll 45s linear infinite;
+}
+
+.life-marquee:hover .life-track,
+.life-marquee:focus-within .life-track,
+.life-marquee:focus .life-track {
+  animation-play-state: paused;
+}
+
+.life-photo {
+  position: relative;
+  flex: 0 0 auto;
+  height: 200px;
+  margin: 0 10px 0 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--surface-soft);
+}
+
+.life-photo img {
+  display: block;
+  width: auto;
+  height: 100%;
+}
+
+.life-photo figcaption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 16px 9px 6px;
+  color: #fff;
+  font-size: 11.5px;
+  line-height: 1.3;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.62), transparent);
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.life-photo:hover figcaption {
+  opacity: 1;
+}
+
+@keyframes life-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 .course-title,
 .course-meta {
   margin: 0;
@@ -1057,6 +1130,10 @@ h3 {
 }
 
 @media (max-width: 600px) {
+  .life-photo {
+    height: 150px;
+  }
+
   body {
     font-size: 15px;
   }
@@ -1186,6 +1263,18 @@ h3 {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .life-marquee {
+    overflow-x: auto;
+  }
+
+  .life-track {
+    animation: none;
+  }
+
+  .life-photo[aria-hidden="true"] {
+    display: none;
   }
 
   *,

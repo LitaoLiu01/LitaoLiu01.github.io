@@ -13,6 +13,7 @@ const translations = {
       publications: "Publications",
       projects: "Projects",
       teaching: "Teaching",
+      life: "Life",
     },
     hero: {
       lede: "I build learning-based robotic systems that connect perception, language, and action for real-world manipulation.",
@@ -41,6 +42,9 @@ const translations = {
       projectTitle: "Projects",
       teachingEyebrow: "Teaching",
       teachingTitle: "Teaching Experience",
+      lifeEyebrow: "Beyond research",
+      lifeTitle: "My Life",
+      lifeNote: "Florida road trip, Dec 2026",
     },
     about: {
       p1: 'I am a first-year Ph.D. student in the <a href="https://www.cs.rutgers.edu/" target="_blank" rel="noreferrer">Department of Computer Science</a> at <a href="https://www.rutgers.edu/" target="_blank" rel="noreferrer">Rutgers University-New Brunswick</a>, advised by Prof. <a href="https://arc-l.github.io/" target="_blank" rel="noreferrer">Jingjin Yu</a>. My research sits at the intersection of artificial intelligence and robotics, with a focus on robot learning, robotic manipulation, reinforcement learning, and vision-language-action models.',
@@ -72,6 +76,8 @@ const translations = {
       abstract: "Abstract",
       bibtex: "BibTeX",
       close: "Close",
+      teachingMore: "Show all {n} terms",
+      teachingLess: "Show less",
       pdf: "PDF",
       arxiv: "arXiv",
       code: "Code",
@@ -91,6 +97,7 @@ const translations = {
       publications: "论文",
       projects: "项目",
       teaching: "教学",
+      life: "生活",
     },
     hero: {
       lede: "我关注连接感知、语言与动作的学习型机器人系统，并推动其在真实操控任务中的可靠应用。",
@@ -119,6 +126,9 @@ const translations = {
       projectTitle: "项目经历",
       teachingEyebrow: "教学",
       teachingTitle: "教学经历",
+      lifeEyebrow: "科研之外",
+      lifeTitle: "我的生活",
+      lifeNote: "佛罗里达自驾，2026 年 12 月",
     },
     about: {
       p1: '我目前是<a href="https://www.rutgers.edu/" target="_blank" rel="noreferrer">罗格斯大学新布朗斯维克</a><a href="https://www.cs.rutgers.edu/" target="_blank" rel="noreferrer">计算机科学系</a>一年级博士生，导师是 <a href="https://arc-l.github.io/" target="_blank" rel="noreferrer">Jingjin Yu</a> 教授。我的研究兴趣位于人工智能与机器人学的交叉领域，主要关注机器人学习、机器人操作、强化学习以及视觉-语言-动作模型。',
@@ -150,6 +160,8 @@ const translations = {
       abstract: "摘要",
       bibtex: "BibTeX",
       close: "收起",
+      teachingMore: "展开全部（{n} 个学期）",
+      teachingLess: "收起",
       pdf: "PDF",
       arxiv: "arXiv",
       code: "代码",
@@ -616,6 +628,19 @@ const projects = [
   },
 ];
 
+const TEACHING_PREVIEW_COUNT = 3;
+
+const lifePhotos = [
+  { src: "assets/img/life/key-west-sunset.webp", w: 600, h: 400, caption: "Key West sunset" },
+  { src: "assets/img/life/south-beach.webp", w: 320, h: 400, caption: "South Beach, Miami" },
+  { src: "assets/img/life/bahia-honda.webp", w: 600, h: 400, caption: "Old Bahia Honda Bridge" },
+  { src: "assets/img/life/vizcaya.webp", w: 320, h: 400, caption: "Vizcaya, Miami" },
+  { src: "assets/img/life/fireworks.webp", w: 400, h: 400, caption: "Universal Orlando" },
+  { src: "assets/img/life/daytona-gulls.webp", w: 600, h: 400, caption: "Daytona Beach" },
+  { src: "assets/img/life/miami-jetty.webp", w: 600, h: 400, caption: "South Pointe, Miami" },
+  { src: "assets/img/life/daytona-drive.webp", w: 600, h: 400, caption: "Driving on Daytona Beach" },
+];
+
 const teaching = [
   {
     term: "2026 Fall",
@@ -713,6 +738,7 @@ let state = {
   lang: localStorage.getItem(STORAGE_KEYS.lang) || "en",
   theme: localStorage.getItem(STORAGE_KEYS.theme) || getPreferredTheme(),
   publicationYear: "all",
+  teachingExpanded: false,
 };
 
 function getPreferredTheme() {
@@ -857,7 +883,14 @@ function renderProjects() {
 
 function renderTeaching() {
   const list = document.getElementById("teachingList");
-  list.innerHTML = teaching
+  const visible = state.teachingExpanded ? teaching : teaching.slice(0, TEACHING_PREVIEW_COUNT);
+  const toggle =
+    teaching.length > TEACHING_PREVIEW_COUNT
+      ? `<button class="details-toggle teaching-toggle" type="button" data-teaching-toggle aria-expanded="${state.teachingExpanded}">${
+          state.teachingExpanded ? t("ui.teachingLess") : t("ui.teachingMore").replace("{n}", teaching.length)
+        }</button>`
+      : "";
+  list.innerHTML = visible
     .map(
       (term) => `
         <article class="teaching-item">
@@ -877,7 +910,25 @@ function renderTeaching() {
         </article>
       `,
     )
-    .join("");
+    .join("") + toggle;
+}
+
+function renderLife() {
+  const track = document.getElementById("lifeTrack");
+  if (!track || track.childElementCount) return;
+  const figures = (hidden) =>
+    lifePhotos
+      .map(
+        (photo) => `
+          <figure class="life-photo"${hidden ? ' aria-hidden="true"' : ""}>
+            <img src="${photo.src}" width="${photo.w}" height="${photo.h}" alt="${hidden ? "" : photo.caption}" decoding="async">
+            <figcaption>${photo.caption}</figcaption>
+          </figure>
+        `,
+      )
+      .join("");
+  // The set is rendered twice so the track can loop without a visible seam.
+  track.innerHTML = figures(false) + figures(true);
 }
 
 function renderAll() {
@@ -885,6 +936,7 @@ function renderAll() {
   renderPublicationFilters();
   renderPublications();
   renderTeaching();
+  renderLife();
 }
 
 function initEmailCopy() {
@@ -928,6 +980,12 @@ function bindEvents() {
       state.publicationYear = filter.dataset.year;
       renderPublicationFilters();
       renderPublications();
+      return;
+    }
+
+    if (event.target.closest("[data-teaching-toggle]")) {
+      state.teachingExpanded = !state.teachingExpanded;
+      renderTeaching();
       return;
     }
 
