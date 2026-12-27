@@ -933,6 +933,116 @@ function renderLife() {
       .join("");
   // The set is rendered twice so the track can loop without a visible seam.
   track.innerHTML = figures(false) + figures(true);
+  initLifeMarquee(track.parentElement, track);
+}
+
+// Auto-advancing strip that the visitor can also scroll, swipe, drag, or step with
+// the arrow buttons. The photo set is rendered twice, so wrapping by half the track
+// width in either direction is invisible.
+function initLifeMarquee(viewport, track) {
+  const SPEED = 28; // px per second
+  const RESUME_DELAY = 2500;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let position = 0;
+  let last = 0;
+  let pausedUntil = 0;
+  let hovering = false;
+  let drag = null;
+
+  const half = () => track.scrollWidth / 2;
+  const wrap = () => {
+    const h = half();
+    if (!h) return;
+    // Only wrap at the physical ends, so a smooth step in progress is never interrupted.
+    if (viewport.scrollLeft >= viewport.scrollWidth - viewport.clientWidth - 1) viewport.scrollLeft -= h;
+    else if (viewport.scrollLeft <= 0) viewport.scrollLeft += h;
+    position = viewport.scrollLeft;
+  };
+  const hold = () => {
+    pausedUntil = performance.now() + RESUME_DELAY;
+  };
+
+  const tick = (now) => {
+    const dt = Math.min(now - last, 100) / 1000;
+    last = now;
+    const idle = !hovering && !drag && now >= pausedUntil && !reduceMotion.matches && !document.hidden;
+    if (idle) {
+      // scrollLeft is rounded by some browsers, so keep the fractional position here.
+      if (Math.abs(viewport.scrollLeft - position) > 2) position = viewport.scrollLeft;
+      position += SPEED * dt;
+      const h = half();
+      if (h && position >= h) position -= h;
+      viewport.scrollLeft = position;
+    }
+    requestAnimationFrame(tick);
+  };
+
+  viewport.addEventListener("scroll", () => {
+    if (hovering || drag || performance.now() < pausedUntil) wrap();
+  });
+  viewport.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "mouse") hovering = true;
+  });
+  viewport.addEventListener("pointerleave", () => {
+    hovering = false;
+  });
+  viewport.addEventListener("wheel", hold, { passive: true });
+  viewport.addEventListener("touchstart", hold, { passive: true });
+  viewport.addEventListener("touchmove", hold, { passive: true });
+  viewport.addEventListener("focusin", hold);
+
+  // Mouse drag (touch already scrolls natively).
+  viewport.addEventListener("pointerdown", (event) => {
+    if (event.pointerType !== "mouse" || event.button !== 0) return;
+    drag = { x: event.clientX, left: viewport.scrollLeft, moved: false };
+    viewport.setPointerCapture(event.pointerId);
+    viewport.classList.add("is-dragging");
+  });
+  viewport.addEventListener("pointermove", (event) => {
+    if (!drag) return;
+    const dx = event.clientX - drag.x;
+    if (Math.abs(dx) > 3) drag.moved = true;
+    const h = half();
+    let next = drag.left - dx;
+    if (h) next = ((next % h) + h) % h;
+    viewport.scrollLeft = next;
+    position = next;
+  });
+  const endDrag = () => {
+    if (!drag) return;
+    drag = null;
+    viewport.classList.remove("is-dragging");
+    hold();
+  };
+  viewport.addEventListener("pointerup", endDrag);
+  viewport.addEventListener("pointercancel", endDrag);
+  viewport.addEventListener("dragstart", (event) => event.preventDefault());
+
+  viewport.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    step(event.key === "ArrowRight" ? 1 : -1);
+  });
+
+  function step(direction) {
+    hold();
+    const h = half();
+    const delta = direction * Math.min(viewport.clientWidth * 0.8, 520);
+    const max = viewport.scrollWidth - viewport.clientWidth;
+    // Jump to the identical spot in the other copy first when the step would run off an end.
+    if (viewport.scrollLeft + delta <= 0) viewport.scrollLeft += h;
+    else if (viewport.scrollLeft + delta >= max) viewport.scrollLeft -= h;
+    viewport.scrollBy({ left: delta, behavior: "smooth" });
+  }
+
+  document.querySelectorAll("[data-life-step]").forEach((button) => {
+    button.addEventListener("click", () => step(Number(button.dataset.lifeStep)));
+  });
+
+  requestAnimationFrame((now) => {
+    last = now;
+    requestAnimationFrame(tick);
+  });
 }
 
 function renderAll() {

@@ -204,7 +204,11 @@
             <p class="eyebrow" data-i18n="sections.lifeEyebrow">Beyond research</p>
             <h2 id="lifeTitle" data-i18n="sections.lifeTitle">My Life</h2>
           </div>
-          <span class="section-note" data-i18n="sections.lifeNote">Florida road trip, Dec 2026</span>
+          <div class="life-controls">
+            <span class="section-note" data-i18n="sections.lifeNote">Florida road trip, Dec 2026</span>
+            <button class="life-step" type="button" data-life-step="-1" aria-label="Previous photos">&#8249;</button>
+            <button class="life-step" type="button" data-life-step="1" aria-label="Next photos">&#8250;</button>
+          </div>
         </div>
         <div class="life-marquee" tabindex="0" role="group" aria-labelledby="lifeTitle">
           <div class="life-track" id="lifeTrack"></div>

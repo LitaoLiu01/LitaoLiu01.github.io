@@ -920,12 +920,52 @@ h3 {
   font-size: 12.5px;
 }
 
-/* Life: a looping photo strip that pauses on hover or keyboard focus. */
-.life-marquee {
-  overflow: hidden;
+/* Life: an auto-advancing photo strip that can also be scrolled, swiped or dragged. */
+.life-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.life-step {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0 0 2px;
+  border: 1px solid var(--line);
   border-radius: 3px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.life-step:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.life-marquee {
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-radius: 3px;
+  cursor: grab;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+}
+
+.life-marquee::-webkit-scrollbar {
+  display: none;
+}
+
+.life-marquee.is-dragging {
+  cursor: grabbing;
+  user-select: none;
 }
 
 .life-marquee:focus-visible {
@@ -936,13 +976,6 @@ h3 {
 .life-track {
   display: flex;
   width: max-content;
-  animation: life-scroll 45s linear infinite;
-}
-
-.life-marquee:hover .life-track,
-.life-marquee:focus-within .life-track,
-.life-marquee:focus .life-track {
-  animation-play-state: paused;
 }
 
 .life-photo {
@@ -958,6 +991,8 @@ h3 {
 
 .life-photo img {
   display: block;
+  -webkit-user-drag: none;
+  user-select: none;
   width: auto;
   height: 100%;
 }
@@ -978,12 +1013,6 @@ h3 {
 
 .life-photo:hover figcaption {
   opacity: 1;
-}
-
-@keyframes life-scroll {
-  to {
-    transform: translateX(-50%);
-  }
 }
 
 .course-title,
@@ -1263,18 +1292,6 @@ h3 {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .life-marquee {
-    overflow-x: auto;
-  }
-
-  .life-track {
-    animation: none;
-  }
-
-  .life-photo[aria-hidden="true"] {
-    display: none;
   }
 
   *,
