@@ -480,6 +480,7 @@ h3 {
 .cooperation-note,
 .internship-note {
   color: var(--text);
+  font-weight: 600;
 }
 
 .about-copy a.highlight-email {

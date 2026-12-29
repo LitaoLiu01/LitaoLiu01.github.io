@@ -256,7 +256,7 @@ const publications = [
   {
     id: "autoflow",
     year: "2026",
-    label: "C7",
+    label: "C8",
     title: "AutoFlow: Autoregressive Normalizing Flows for Next Vector Prediction",
     authors: "Zirui Zhang, <strong>Litao Liu</strong>, Zilin Yuan, Jingjin Yu, Lijun Yu, Chengzhi Mao",
     venue: "ICLR 2027",
@@ -274,7 +274,7 @@ const publications = [
   {
     id: "adapt-m",
     year: "2026",
-    label: "C6",
+    label: "C7",
     title: "ADAPT-M: Adaptive Observation-Conditioned Priors for Multi-Task Robotic Manipulation",
     authors: "<strong>Litao Liu</strong>, Qi Zhang, Sixu Lin, Yunpeng Qing, Haoran Zhang, Yifan Han, Pengfei Yi, Shaopeng Zhai, Jingjin Yu",
     venue: "AAAI 2027",
@@ -295,7 +295,7 @@ const publications = [
   {
     id: "designagent",
     year: "2026",
-    label: "C5",
+    label: "C6",
     title: "DesignAgent: Efficient and Adaptive Search Framework for Robot Morphology Design",
     authors: "<strong>Litao Liu</strong>, Pengfei Yi, Enze Yuan, Zilin Yuan, Haoran Du, Ishaan Myrie, Yifan Han, Wenbo Yu, Xiyu Ke, Jingjin Yu",
     venue: "AAAI 2027",
@@ -316,7 +316,7 @@ const publications = [
   {
     id: "organizeit",
     year: "2026",
-    label: "C4",
+    label: "C5",
     title: "OrganizeIt: Compiling Generated Images into Tidy Tabletop Arrangements",
     authors: "Junshan Huang, Xiyu Ke, Jintong Li, <strong>Litao Liu</strong>, Duo Zhang, Jingjin Yu",
     venue: "AAAI 2027",
@@ -356,7 +356,7 @@ const publications = [
   {
     id: "foresight-residual-rl",
     year: "2026",
-    label: "C3",
+    label: "C4",
     title: "Foresight Residual RL for Long-Horizon Robot Manipulation with Vision-Language-Action Models",
     authors: "Yuhan Liu, Xinyu Zhang, <strong>Litao Liu</strong>, Abdeslam Boularias",
     venue: "IROS 2026",
@@ -374,7 +374,7 @@ const publications = [
   {
     id: "dygro-vla",
     year: "2026",
-    label: "C2",
+    label: "C3",
     title: "DyGRO-VLA: Cross-Task Scaling of Vision-Language-Action Models via Dynamic Grouped Residual Optimization",
     authors: "Sixu Lin, Yunpeng Qing, <strong>Litao Liu</strong>, Ming Zhou, Ruixing Jin, Xiaoyi Fan, Guiliang Liu",
     venue: "ICML 2026",
@@ -392,7 +392,7 @@ const publications = [
   {
     id: "bitrajdiff",
     year: "2026",
-    label: "C1",
+    label: "C2",
     title: "BiTrajDiff: Bidirectional Trajectory Generation with Diffusion Models for Offline Reinforcement Learning",
     authors: "Yunpeng Qing, Yixiao Chi, Shuo Chen, Shunyu Liu, Kexuan Zhou, Sixu Lin, <strong>Litao Liu</strong>, Changqing Zou",
     venue: "ICML 2026",
@@ -405,6 +405,28 @@ const publications = [
   booktitle={International Conference on Machine Learning},
   year={2026},
   url={https://arxiv.org/abs/2506.05762}
+}`,
+  },
+  {
+    id: "vlac-icml",
+    year: "2026",
+    label: "C1",
+    title: "A Generalist Pair-wise Progress Critic Model for Vision-Language-Action Robots",
+    authors: "Qi Zhang, Shaopeng Zhai, Shengzhe Zhang, <strong>Litao Liu</strong>, Tianyi Zhang, Fuxian Huang, Ming Zhou",
+    venue: "ICML 2026",
+    image: "assets/img/publications/2025-vlac.webp",
+    links: [
+      ["pdf", "https://openreview.net/pdf?id=i7mfaYYLDf"],
+      ["code", "https://github.com/Sage-PhysicalAI/VLAC"],
+      ["homepage", "https://vlac.intern-ai.org.cn/"],
+    ],
+    abstract: "The conference version of VLAC: a generalist critic model that estimates pair-wise task progress for vision-language-action robots.",
+    bibtex: `@inproceedings{zhang2026generalist,
+  title={A Generalist Pair-wise Progress Critic Model for Vision-Language-Action Robots},
+  author={Qi Zhang and Shaopeng Zhai and Shengzhe Zhang and Litao Liu and Tianyi Zhang and Fuxian Huang and Ming Zhou},
+  booktitle={International Conference on Machine Learning},
+  year={2026},
+  url={https://openreview.net/forum?id=i7mfaYYLDf}
 }`,
   },
   {
@@ -441,7 +463,7 @@ const publications = [
     image: "assets/img/publications/2025-vlac.webp",
     links: [
       ["arxiv", "https://arxiv.org/abs/2509.15937"],
-      ["code", "https://github.com/InternRobotics/VLAC"],
+      ["code", "https://github.com/Sage-PhysicalAI/VLAC"],
       ["homepage", "https://vlac.intern-ai.org.cn/"],
     ],
     abstract: "VLAC explores critic-guided vision-language-action modeling for real-world robotic reinforcement learning, aiming to make large embodied policies easier to optimize, evaluate, and deploy beyond offline demonstrations.",
