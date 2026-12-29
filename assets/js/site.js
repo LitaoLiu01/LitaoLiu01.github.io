@@ -197,13 +197,13 @@ const news = [
   },
   {
     date: "2026-05",
-    en: 'Three papers were accepted by ICML 2026. Congratulations to all co-authors. I was also honored with the ICML 2026 Gold Reviewer Award.',
-    zh: "三篇论文被 ICML 2026 接收。祝贺所有合作者。我也获得了 ICML 2026 Gold Reviewer Award。",
+    en: 'Three papers were accepted by ICML 2026: <a href="https://arxiv.org/abs/2605.17486" target="_blank" rel="noreferrer">DyGRO-VLA</a>, <a href="https://arxiv.org/abs/2506.05762" target="_blank" rel="noreferrer">BiTrajDiff</a>, and <a href="https://openreview.net/forum?id=i7mfaYYLDf" target="_blank" rel="noreferrer">VLAC</a>. Congratulations to all co-authors. I was also honored with the ICML 2026 Gold Reviewer Award.',
+    zh: '三篇论文被 ICML 2026 接收：<a href="https://arxiv.org/abs/2605.17486" target="_blank" rel="noreferrer">DyGRO-VLA</a>、<a href="https://arxiv.org/abs/2506.05762" target="_blank" rel="noreferrer">BiTrajDiff</a> 和 <a href="https://openreview.net/forum?id=i7mfaYYLDf" target="_blank" rel="noreferrer">VLAC</a>。祝贺所有合作者。我也获得了 ICML 2026 Gold Reviewer Award。',
   },
   {
     date: "2025-11-07",
-    en: '<a href="https://projfoam.github.io/" target="_blank" rel="noreferrer">One paper</a> was accepted by AAAI 2026 as an oral presentation.',
-    zh: '<a href="https://projfoam.github.io/" target="_blank" rel="noreferrer">一篇论文</a>被 AAAI 2026 接收为口头报告。',
+    en: 'One paper, <a href="https://projfoam.github.io/" target="_blank" rel="noreferrer">FoAM</a>, was accepted by AAAI 2026 as an oral presentation.',
+    zh: '一篇论文 <a href="https://projfoam.github.io/" target="_blank" rel="noreferrer">FoAM</a> 被 AAAI 2026 接收为口头报告。',
   },
   {
     date: "2025-09-22",
