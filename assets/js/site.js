@@ -278,7 +278,7 @@ const publications = [
     title: "ADAPT-M: Adaptive Observation-Conditioned Priors for Multi-Task Robotic Manipulation",
     authors: "<strong>Litao Liu</strong>, Qi Zhang, Sixu Lin, Yunpeng Qing, Haoran Zhang, Yifan Han, Pengfei Yi, Shaopeng Zhai, Jingjin Yu",
     venue: "AAAI 2027",
-    image: "assets/img/publications/2026-adapt-m.webp",
+    image: "assets/img/publications/2026-adapt-m.webp?v=2",
     links: [
       ["arxiv", "https://arxiv.org/abs/2612.25728"],
       ["homepage", "https://ru-arcl.github.io/ADAPT-M/"],
@@ -299,7 +299,7 @@ const publications = [
     title: "DesignAgent: Efficient and Adaptive Search Framework for Robot Morphology Design",
     authors: "<strong>Litao Liu</strong>, Pengfei Yi, Enze Yuan, Zilin Yuan, Haoran Du, Ishaan Myrie, Yifan Han, Wenbo Yu, Xiyu Ke, Jingjin Yu",
     venue: "AAAI 2027",
-    image: "assets/img/publications/2026-designagent.webp",
+    image: "assets/img/publications/2026-designagent.webp?v=2",
     links: [
       ["arxiv", "https://arxiv.org/abs/2612.25718"],
       ["homepage", "https://ru-arcl.github.io/DesignAgent/"],
@@ -320,7 +320,7 @@ const publications = [
     title: "OrganizeIt: Compiling Generated Images into Tidy Tabletop Arrangements",
     authors: "Junshan Huang, Xiyu Ke, Jintong Li, <strong>Litao Liu</strong>, Duo Zhang, Jingjin Yu",
     venue: "AAAI 2027",
-    image: "assets/img/publications/2026-organizeit.webp",
+    image: "assets/img/publications/2026-organizeit.webp?v=2",
     links: [["arxiv", "https://arxiv.org/abs/2612.04581"]],
     abstract: "OrganizeIt is a framework that uses visual and commonsense priors for open-ended tabletop organization. It turns a high-level request into robot execution by generating a tidy goal image and compiling it into an executable target configuration, where a VLM reads relational structure from the goal image and perception grounds its metric parameters against the real scene.",
     bibtex: `@inproceedings{huang2027organizeit,
